@@ -1,11 +1,11 @@
-# AV2 web service. PostgreSQL is managed separately and injected through Environment.
+# TB2 web service. PostgreSQL is managed separately and injected through Environment.
 services:
   - type: web
     name: cravewallet-api-av2
     runtime: docker
     plan: free
     region: oregon
-    branch: feature/av2-premium-backend
+    branch: develop
     healthCheckPath: /actuator/health
     envVars:
       - key: SPRING_PROFILES_ACTIVE

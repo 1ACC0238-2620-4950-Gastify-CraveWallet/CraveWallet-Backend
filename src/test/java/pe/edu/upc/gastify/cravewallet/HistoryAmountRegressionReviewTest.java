@@ -51,6 +51,8 @@ class HistoryAmountRegressionReviewTest {
                         "billingCycle", "MONTHLY", "nextBillingDate", next.toString()))))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         String id = json.readTree(created).get("id").asText();
+        db.update("update subscription_terms_history set effective_from = ? where subscription_id = ?",
+                Timestamp.from(quoteAt), UUID.fromString(id));
         JsonNode before = history(token, id);
         assertThat(before.get("cycles").size()).isGreaterThan(0);
         assertThat(before.get("cycles").get(0).get("amountPen").decimalValue()).isEqualByComparingTo("37.00");

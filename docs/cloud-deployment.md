@@ -34,7 +34,7 @@ para recuperarse. Una base vacía permite empezar con cuentas de demostración.
 ## Conectar la nueva base en Render
 
 1. En **Settings** del servicio Docker, selecciona la rama
-   `feature/av2-premium-backend`. Para un servicio nuevo, `render.yaml` describe
+   `develop`. Para un servicio nuevo, `render.yaml` describe
    el servicio que usa la base creada por el equipo.
 2. En **Environment**, reemplaza juntos `DATABASE_URL`, `DATABASE_USERNAME` y
    `DATABASE_PASSWORD` con los datos de la nueva base. Si hay referencias

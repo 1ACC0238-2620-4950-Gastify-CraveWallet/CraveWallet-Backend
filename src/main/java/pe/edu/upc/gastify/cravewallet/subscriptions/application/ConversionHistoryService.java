@@ -51,8 +51,7 @@ public class ConversionHistoryService {
         TreeMap<LocalDate, BigDecimal> charges = new TreeMap<>();
         for (int index = 0; index < versions.size(); index++) {
             Terms version = versions.get(index);
-            // The first known version also explains cycles before it was recorded (bounded by the first quote).
-            LocalDate from = index == 0 ? firstBillable : max(firstBillable, version.effectiveFrom().atZone(LIMA).toLocalDate());
+            LocalDate from = max(firstBillable, version.effectiveFrom().atZone(LIMA).toLocalDate());
             LocalDate until = index + 1 < versions.size()
                     ? min(lastBillable, versions.get(index + 1).effectiveFrom().atZone(LIMA).toLocalDate().minusDays(1))
                     : lastBillable;

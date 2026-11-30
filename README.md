@@ -5,9 +5,9 @@ Base del backend de Gastify, preparada para IntelliJ IDEA con Java 21, Spring Bo
 [informe del equipo](https://github.com/1ACC0238-2620-4950-Gastify-CraveWallet/CraveWallet-Report/blob/develop/docs/chapter_2.md),
 secciones 2.5 y 2.6.
 
-## Despliegue del AV2
+## Despliegue de TB2
 
-La rama `feature/av2-premium-backend` está preparada para Render con el perfil
+La rama `develop` está preparada para Render con el perfil
 `prod` y un PostgreSQL administrado por el equipo. Consulta los pasos para
 [conectar la base, desplegar y verificar el API público](docs/cloud-deployment.md).
 Allí también se conservan las evidencias del despliegue TB1.

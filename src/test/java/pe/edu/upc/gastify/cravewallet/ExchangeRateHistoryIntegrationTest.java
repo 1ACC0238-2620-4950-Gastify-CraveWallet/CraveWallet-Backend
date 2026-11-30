@@ -47,6 +47,13 @@ class ExchangeRateHistoryIntegrationTest {
 
         mvc.perform(get("/api/v1/subscriptions/" + id + "/exchange-rate-history").header("Authorization", token))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cycles").isEmpty())
+                .andExpect(jsonPath("$.variation").isEmpty());
+
+        recordHistoricalTerms(id, twoCyclesAgo.minusDays(1));
+
+        mvc.perform(get("/api/v1/subscriptions/" + id + "/exchange-rate-history").header("Authorization", token))
+                .andExpect(status().isOk())
                 .andExpect(jsonPath("$.currency").value("USD"))
                 .andExpect(jsonPath("$.cycles.length()").value(2))
                 .andExpect(jsonPath("$.cycles[0].billingDate").value(twoCyclesAgo.toString()))
@@ -67,6 +74,7 @@ class ExchangeRateHistoryIntegrationTest {
         snapshot(oneCycleAgo.minusDays(1), "3.70000000");
         String token = account();
         String id = create(token, "USD", next).get("id").asText();
+        recordHistoricalTerms(id, oneCycleAgo.minusDays(1));
         String route = "/api/v1/subscriptions/" + id + "/exchange-rate-history";
 
         mvc.perform(get(route).header("Authorization", token))
@@ -84,6 +92,11 @@ class ExchangeRateHistoryIntegrationTest {
                 .andExpect(jsonPath("$.cycles[0].billingDate").value(oneCycleAgo.toString()))
                 .andExpect(jsonPath("$.cycles[0].amountUsd").value(10.0))
                 .andExpect(jsonPath("$.cycles[0].amountPen").value(37.0));
+    }
+
+    private void recordHistoricalTerms(String id, LocalDate effectiveDate) {
+        db.update("update subscription_terms_history set effective_from = ? where subscription_id = ?",
+                Timestamp.from(effectiveDate.atStartOfDay(LIMA).toInstant()), UUID.fromString(id));
     }
 
     @Test
